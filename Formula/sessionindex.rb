@@ -9,13 +9,16 @@ class Sessionindex < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/sessionindex.ts" if File.exist?(libexec/"bin/sessionindex.ts")
+    if File.exist?(libexec/"bin/sessionindex.ts")
+      chmod 0755, libexec/"bin/sessionindex.ts"
+      bin.write_exec_script libexec/"bin/sessionindex.ts"
+    end
     if File.exist?(libexec/"dist/bin/sessionindex.js")
       bin.install_symlink libexec/"dist/bin/sessionindex.js" => "sessionindex"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"sessionindex", "--help"
   end
 end
