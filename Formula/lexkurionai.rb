@@ -9,13 +9,16 @@ class Lexkurionai < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/lexkurionai.ts" if File.exist?(libexec/"bin/lexkurionai.ts")
+    if File.exist?(libexec/"bin/lexkurionai.ts")
+      chmod 0755, libexec/"bin/lexkurionai.ts"
+      bin.install_symlink libexec/"bin/lexkurionai.ts" => "lexkurionai"
+    end
     if File.exist?(libexec/"dist/bin/lexkurionai.js")
       bin.install_symlink libexec/"dist/bin/lexkurionai.js" => "lexkurionai"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"lexkurionai", "--help"
   end
 end

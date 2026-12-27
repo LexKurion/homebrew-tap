@@ -9,13 +9,16 @@ class Mcptrim < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/mcptrim.ts" if File.exist?(libexec/"bin/mcptrim.ts")
+    if File.exist?(libexec/"bin/mcptrim.ts")
+      chmod 0755, libexec/"bin/mcptrim.ts"
+      bin.install_symlink libexec/"bin/mcptrim.ts" => "mcptrim"
+    end
     if File.exist?(libexec/"dist/bin/mcptrim.js")
       bin.install_symlink libexec/"dist/bin/mcptrim.js" => "mcptrim"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"mcptrim", "--help"
   end
 end

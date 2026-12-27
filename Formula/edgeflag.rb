@@ -9,13 +9,13 @@ class Edgeflag < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/edgeflag.ts" if File.exist?(libexec/"bin/edgeflag.ts")
+    bin.install_symlink libexec/"bin/edgeflag.ts" => "edgeflag" if File.exist?(libexec/"bin/edgeflag.ts")
     if File.exist?(libexec/"dist/bin/edgeflag.js")
       bin.install_symlink libexec/"dist/bin/edgeflag.js" => "edgeflag"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"edgeflag", "--help"
   end
 end

@@ -9,13 +9,16 @@ class Promptleak < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/promptleak.ts" if File.exist?(libexec/"bin/promptleak.ts")
+    if File.exist?(libexec/"bin/promptleak.ts")
+      chmod 0755, libexec/"bin/promptleak.ts"
+      bin.install_symlink libexec/"bin/promptleak.ts" => "promptleak"
+    end
     if File.exist?(libexec/"dist/bin/promptleak.js")
       bin.install_symlink libexec/"dist/bin/promptleak.js" => "promptleak"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"promptleak", "--help"
   end
 end

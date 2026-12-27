@@ -9,13 +9,16 @@ class Skillcrate < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/skillcrate.ts" if File.exist?(libexec/"bin/skillcrate.ts")
+    if File.exist?(libexec/"bin/skillcrate.ts")
+      chmod 0755, libexec/"bin/skillcrate.ts"
+      bin.install_symlink libexec/"bin/skillcrate.ts" => "skillcrate"
+    end
     if File.exist?(libexec/"dist/bin/skillcrate.js")
       bin.install_symlink libexec/"dist/bin/skillcrate.js" => "skillcrate"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"skillcrate", "--help"
   end
 end
