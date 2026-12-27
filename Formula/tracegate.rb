@@ -9,13 +9,13 @@ class Tracegate < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/tracegate.ts" if File.exist?(libexec/"bin/tracegate.ts")
+    bin.install_symlink libexec/"bin/tracegate.ts" => "tracegate" if File.exist?(libexec/"bin/tracegate.ts")
     if File.exist?(libexec/"dist/bin/tracegate.js")
       bin.install_symlink libexec/"dist/bin/tracegate.js" => "tracegate"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"tracegate", "--help"
   end
 end

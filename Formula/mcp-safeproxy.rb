@@ -9,13 +9,13 @@ class McpSafeproxy < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/mcp-safeproxy.ts" if File.exist?(libexec/"bin/mcp-safeproxy.ts")
+    bin.install_symlink libexec/"bin/mcp-safeproxy.ts" => "mcp-safeproxy" if File.exist?(libexec/"bin/mcp-safeproxy.ts")
     if File.exist?(libexec/"dist/bin/mcp-safeproxy.js")
       bin.install_symlink libexec/"dist/bin/mcp-safeproxy.js" => "mcp-safeproxy"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"mcp-safeproxy", "--help"
   end
 end

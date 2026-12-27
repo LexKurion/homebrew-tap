@@ -11,7 +11,7 @@ class Lexkurionai < Formula
     libexec.install Dir["*"]
     if File.exist?(libexec/"bin/lexkurionai.ts")
       chmod 0755, libexec/"bin/lexkurionai.ts"
-      bin.write_exec_script libexec/"bin/lexkurionai.ts"
+      bin.install_symlink libexec/"bin/lexkurionai.ts" => "lexkurionai"
     end
     if File.exist?(libexec/"dist/bin/lexkurionai.js")
       bin.install_symlink libexec/"dist/bin/lexkurionai.js" => "lexkurionai"

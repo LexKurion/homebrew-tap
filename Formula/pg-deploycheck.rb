@@ -9,13 +9,13 @@ class PgDeploycheck < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/pg-deploycheck.ts" if File.exist?(libexec/"bin/pg-deploycheck.ts")
+    bin.install_symlink libexec/"bin/pg-deploycheck.ts" => "pg-deploycheck" if File.exist?(libexec/"bin/pg-deploycheck.ts")
     if File.exist?(libexec/"dist/bin/pg-deploycheck.js")
       bin.install_symlink libexec/"dist/bin/pg-deploycheck.js" => "pg-deploycheck"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"pg-deploycheck", "--help"
   end
 end

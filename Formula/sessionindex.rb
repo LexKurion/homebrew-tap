@@ -11,7 +11,7 @@ class Sessionindex < Formula
     libexec.install Dir["*"]
     if File.exist?(libexec/"bin/sessionindex.ts")
       chmod 0755, libexec/"bin/sessionindex.ts"
-      bin.write_exec_script libexec/"bin/sessionindex.ts"
+      bin.install_symlink libexec/"bin/sessionindex.ts" => "sessionindex"
     end
     if File.exist?(libexec/"dist/bin/sessionindex.js")
       bin.install_symlink libexec/"dist/bin/sessionindex.js" => "sessionindex"

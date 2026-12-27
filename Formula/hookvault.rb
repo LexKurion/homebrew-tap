@@ -9,13 +9,13 @@ class Hookvault < Formula
 
   def install
     libexec.install Dir["*"]
-    bin.write_exec_script libexec/"bin/hookvault.ts" if File.exist?(libexec/"bin/hookvault.ts")
+    bin.install_symlink libexec/"bin/hookvault.ts" => "hookvault" if File.exist?(libexec/"bin/hookvault.ts")
     if File.exist?(libexec/"dist/bin/hookvault.js")
       bin.install_symlink libexec/"dist/bin/hookvault.js" => "hookvault"
     end
   end
 
   test do
-    assert_predicate libexec/"package.json", :exist?
+    system bin/"hookvault", "--help"
   end
 end

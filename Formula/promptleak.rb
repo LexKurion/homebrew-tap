@@ -11,7 +11,7 @@ class Promptleak < Formula
     libexec.install Dir["*"]
     if File.exist?(libexec/"bin/promptleak.ts")
       chmod 0755, libexec/"bin/promptleak.ts"
-      bin.write_exec_script libexec/"bin/promptleak.ts"
+      bin.install_symlink libexec/"bin/promptleak.ts" => "promptleak"
     end
     if File.exist?(libexec/"dist/bin/promptleak.js")
       bin.install_symlink libexec/"dist/bin/promptleak.js" => "promptleak"
