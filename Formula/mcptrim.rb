@@ -1,8 +1,8 @@
 class Mcptrim < Formula
   desc "Audit MCP startup token tax and sync configs across AI clients"
   homepage "https://github.com/LexKurion/mcptrim"
-  url "https://github.com/LexKurion/mcptrim/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "8851601173efbc62d60acf834074e119a83f155f2f3fdf24bc50e7878cae4122"
+  url "https://github.com/LexKurion/mcptrim/archive/refs/tags/v0.1.2.tar.gz"
+  sha256 "4f7686ba64e160f3ed74e04c52113be9eb16d6d1dff2db8ed2fd28490888b3b7"
   license "MIT"
 
   depends_on "node"
