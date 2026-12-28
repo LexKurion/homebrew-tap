@@ -19,7 +19,7 @@
 
 ```bash
 brew tap LexKurion/tap
-brew install mcptrim sessionindex mcp-safeproxy tracegate lexkurionai
+brew install mcptrim sessionindex mcp-safeproxy tracegate
 ```
 
 ## Available Formulae (10 — SHA-256 Verified)
@@ -28,7 +28,6 @@ brew install mcptrim sessionindex mcp-safeproxy tracegate lexkurionai
 | :--- | :---: | :--- | :--- |
 | `mcp-safeproxy` | `v0.1.2` | Zero-dependency MCP firewall, secret redactor, policy & audit proxy | `brew install LexKurion/tap/mcp-safeproxy` |
 | `tracegate` | `v0.1.1` | Git-native AI and MCP regression tester for CI/CD | `brew install LexKurion/tap/tracegate` |
-| `lexkurionai` | `v0.4.0` | Local MCP bridge between Claude, Codex, and Gemini tools | `brew install LexKurion/tap/lexkurionai` |
 | `promptleak` | `v0.1.2` | Local scanner for secrets and PII in prompts and transcripts | `brew install LexKurion/tap/promptleak` |
 | `pg-deploycheck` | `v0.1.2` | PostgreSQL migration lock analyzer and env secret scanner | `brew install LexKurion/tap/pg-deploycheck` |
 | `hookvault` | `v0.1.2` | Self-hosted webhook gateway with SQLite queue and DLQ | `brew install LexKurion/tap/hookvault` |
